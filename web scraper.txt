@@ -1,0 +1,39 @@
+import requests
+from bs4 import BeautifulSoup
+
+# News website URL
+url = "https://www.bbc.com/news"
+
+# Fetch HTML content
+response = requests.get(url)
+
+# Check if request was successful
+if response.status_code == 200:
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    # Extract headlines (h2 tags)
+    headlines = soup.find_all("h2")
+
+    # Save headlines to a text file
+    with open("headlines.txt", "w", encoding="utf-8") as file:
+        for i, headline in enumerate(headlines, start=1):
+            text = headline.get_text(strip=True)
+            if text:
+                file.write(f"{i}. {text}\n")
+
+    print("Headlines saved successfully to headlines.txt")
+
+else:
+    print("Failed to fetch the webpage.")
+
+
+
+
+OUT COME
+
+
+1. Top Story Headline
+2. Breaking News Update
+3. World News Today
+4. Technology Trends
+5. Sports Highlights
